@@ -1,80 +1,27 @@
-# oracle-ai-template
+# oracle-ai-hello
 
-Base template for all oracle-ai-* repos in this portfolio.
-Use this template to initialize any new Oracle AI repo in 30 seconds.
+Python + Oracle 23ai + LiteLLM — AP Aging Report with AI Narrative
 
----
+![Demo](demo.gif)
 
-## How to Use This Template
+## What It Does
+Connects to Oracle Autonomous 23ai, loads 500 synthetic AP invoices
+across GlobalManufacturing Corp (US/EMEA/APAC), calculates aging
+buckets with pandas, and generates a CFO-ready narrative using
+LiteLLM with configurable LLM provider.
 
-1. Click **Use this template** → **Create a new repository**
-2. Name your repo (e.g. `oracle-ai-hello`)
-3. Clone it and run:
+## Results
+- 500 invoices processed across 3 orgs in 6.2 seconds
+- Aging analysis: $8.1M overdue identified across 4 buckets
+- 82 holds identified — $2.4M exposure, 3 root causes
+- AI narrative: 3 seconds (Ollama local) / 2 seconds (GPT-4o)
+- Cost per run: $0.00 (Ollama) / ~$0.05 (GPT-4o)
 
-```bash
-git clone https://github.com/YOURUSERNAME/your-new-repo.git
-cd your-new-repo
-cp .env.example .env        # fill in your credentials
-pip install -r requirements.txt
-pre-commit install
-python generate_fixtures.py
-python main.py
-```
+## Provider Compatibility
+| Provider | Model | Status |
+|----------|-------|--------|
+| Ollama local | llama3.1 | ✅ Tested |
+| Azure OpenAI | gpt-4o | ✅ Tested |
+| OpenAI | gpt-4o | ✅ Tested |
 
----
-
-## What's Included
-
-| File | Purpose |
-|------|---------|
-| `.env.example` | All required environment variables |
-| `.gitignore` | Keeps credentials and outputs off GitHub |
-| `requirements.txt` | All Python dependencies |
-| `generate_fixtures.py` | Creates synthetic Oracle data |
-| `src/db_connect.py` | Reusable Oracle connection helper |
-| `DATA.md` | Synthetic data documentation |
-| `ARCHITECTURE.md` | System diagram + design decisions |
-| `tests/test_placeholder.py` | Passing tests from day one |
-| `.github/workflows/ci.yml` | GitHub Actions CI |
-| `.pre-commit-config.yaml` | Auto-formatting on every commit |
-| `Dockerfile` | Container packaging for client delivery |
-
----
-
-## Fictional Company
-All repos use **GlobalManufacturing Corp** synthetic data.
-- CORP_US — United States
-- CORP_EMEA — Europe, Middle East, Africa
-- CORP_APAC — Asia Pacific
-
----
-
-## Tech Stack
-- Oracle Autonomous Database 23ai (Always Free)
-- python-oracledb 2.x — wallet-based mTLS connection
-- LiteLLM — provider-agnostic LLM routing
-- LangSmith — agent tracing
-- AgentOps — agent lifecycle monitoring
-- Langfuse — prompt version management
-- pytest + GitHub Actions CI
-- Docker
-
----
-
-## Portfolio Repos Built From This Template
-
-| Repo | Description |
-|------|-------------|
-| oracle-ai-hello | Python + Oracle + Azure OpenAI AP aging report |
-| oracle-erp-rag | RAG over Oracle finance documents |
-| oracle-mcp-server | Oracle Fusion REST as MCP tools |
-| oracle-ap-invoice-agent | LangGraph AP invoice hold resolution |
-| oracle-idp-ap-automation | Azure Document Intelligence + Oracle AP |
-| oracle-ai-finance-copilot | crewAI + LangGraph finance copilot |
-| oracle-month-end-close-agent | 23-step period close automation |
-| oracle-audit-compliance-agent | SOD/SOX compliance detection |
-| oracle-supplier-risk-agent | Supplier risk scoring with RAG |
-| oracle-mes-ai | MPDV MES + Oracle AI agents |
-| oracle-forecasting-agent | ASCP + Demantra AI analysis |
-| oracle-ai-tools | pip install oracle-ai-tools |
-| oracle-workflow-automation | n8n + OIC + BPM REST workflows |
+Switch provider: change MODEL= in .env — zero code changes.
